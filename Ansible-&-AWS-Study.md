@@ -24,6 +24,19 @@ Type: Protocol 형태이다. (TCP, UDP, ICMP, etc...)
 Port, Port Range: 포트 번호와 범위 지정이다. TCP,UDP는 0~65535의 포트를 사용하고 ICMP의 경우 Port번호를 사용하지 않는다.
 Source/Destination: 연결 혹은 접속 가능한 IP 대역을 뜻함. Inbound의 경우 Source, Outbound의 경우 Destination이다. 위에는 
 
+[Elastic IP]
+Elastic IP: AWS에서 제공하는 고정 공인 IP이다. EC2를 생성하면 공인 IP가 할당되지만 인스턴스가 실행되는 동안에만 유효하며, 인스턴스가 종료되면 IP는 반납되고 재 실행시 다른 IP를 할당받는다. Elastic IP는 이를 위해 존재한다. (유료 서비스)
+
+[Key Pair]
+Key Pair: AWS 이용자가, 생성한 EC2에 접속하기 위해 사용하는 암호화된 파일이다. 보통 .pem 형식으로 되어 있으며, 기본적으로 AWS는 보안을 위해 ID/PW가 아닌 RSA Value인 Key Pair를 권장한다.
+Key Pair Name: 사용하고 싶은 키 쌍 이름을 설정합니다. (임의로 설정 가능)
+
+[AMI]
+AMI: EC2 인스턴스를 생성하기 위한 기본파일이다. AWS에서는 빈 EC2 즉 Baremetal 형태의 노드에 직접 OS를 설치할 수 없다. 그렇기 때문에 미리 OS가 설치된 AMI를 이용하여 EC2를 생성하게 된다. AMI는 단순히 OS뿐만 아니라 각종 서버 기능에 필요한 어플리케이션, 데이터베이스, 방화벽 등의 네트워크 솔루션과 각종 비지니스 솔루션도 함께 설치 가능하다. (Dependency AMI)
+또한 AMI는 설치 및 설정이 완료된 EC2 인스턴스를 신속하게 생성해야 할 때, Auto Scaling 등으로 자동화 할 때, EC2 인스턴스를 다른 Region으로 이전해야 할 때, 상용 솔루션을 사용해야 할 때 사용합니다.
+AMI Market Place: Apple의 Appstore와 같이 AWS에도 AMI를 사고 팔 수 있는 장소이다. 대부분 OS만 설치된 AMI는 무료이고 다른 기능이 추가될 수록 비용이 증가하는 형태이다.
+
+
 --
 Ansible에서 AWS를 컨트롤 하기 위해서는 IAM Key를 이용한다.
 
